@@ -2,6 +2,16 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23196934.svg)](https://doi.org/10.5281/zenodo.23196934)
 
+## Empire of One | 4K showcase
+
+[![Empire of One, 8 seconds from the 4K trailer](https://github.com/alaintural/synctile-h3/releases/download/empire-of-one/eo_preview.gif)](https://github.com/alaintural/synctile-h3/releases/download/empire-of-one/empire-of-one-4k.mp4)
+
+An 87-second cinematic trailer. About 58 shots, generated locally on a single RTX 4090 with MiniMax H3 and SyncTile.
+
+No camera. No crew. No set.
+
+**[Watch in 4K](https://github.com/alaintural/synctile-h3/releases/download/empire-of-one/empire-of-one-4k.mp4)** (166 MB) · [Release notes](https://github.com/alaintural/synctile-h3/releases/tag/empire-of-one) · [Explore SyncTile](#what-is-in-this-repository)
+
 **Seam-free 1080p, 2K and 4K for local MiniMax H3 video, through synchronized tiles. A ComfyUI node, a ready workflow and a scene-file pipeline, on one RTX 4090.**
 
 ![A frame from the 4K example: a woman holds a jar of pickles in a kitchen](cover.webp)
