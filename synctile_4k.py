@@ -49,7 +49,8 @@ def oku(onek):
 def girdi():
     """SYNCTILE_INPUT=<mp4> -> ready video instead of a base; brought to FW x FH and KARE frames, then encoded."""
     ad = f"{KEY}_girdi.mp4"
-    gv = os.environ["SYNCTILE_INPUT"]; gecici = S.WORK / ad
+    gv = os.environ["SYNCTILE_INPUT"]
+    gecici = S.WORK / ad
     probe = str(Path(h.FFMPEG).with_name("ffprobe" + Path(h.FFMPEG).suffix)) if Path(h.FFMPEG).is_absolute() else "ffprobe"
     sesli = subprocess.run([probe, "-v", "error", "-select_streams", "a", "-show_entries",
                             "stream=index", "-of", "csv=p=0", gv], capture_output=True, text=True).stdout.strip()
@@ -74,7 +75,8 @@ def girdi():
 
 
 def yukselt():
-    t = oku(f"{KEY}_k2v"); h.latent_yaz(t, f"{KEY}_k2v.latent")   # LoadLatent reads from the input folder
+    t = oku(f"{KEY}_k2v")
+    h.latent_yaz(t, f"{KEY}_k2v.latent")   # LoadLatent reads from the input folder
     t0 = time.time()
     h.calis({"1": {"class_type": "LoadLatent", "inputs": {"latent": f"{KEY}_k2v.latent"}},
              "5": {"class_type": "MinimaxH3LatentUpscaler3D", "inputs": {
@@ -110,12 +112,14 @@ def karolar():
     ak = oku(f"{KEY}_k2a")                    # base audio latent (clean)
     gen = torch.Generator().manual_seed(h.SEED)
     x = c + S0 / (1 - S0) * torch.randn(c.shape, generator=gen)   # one shared noise for the whole canvas
-    Hl, Wl = c.shape[-2:]; tw, th = h.KW // h.LAT, h.KH // h.LAT
+    Hl, Wl = c.shape[-2:]
+    tw, th = h.KW // h.LAT, h.KH // h.LAT
     xs, ys = h.konumlar(Wl, tw), h.konumlar(Hl, th)
     print(f"latent {tuple(c.shape)}, {len(xs) * len(ys)} tiles, audio {tuple(ak.shape)}", flush=True)
     ses = {}
     for a in range(len(SIGMA_KUYRUK) - 1):
-        acc, top = torch.zeros_like(x), torch.zeros(Hl, Wl); ts = 0.0
+        acc, top = torch.zeros_like(x), torch.zeros(Hl, Wl)
+        ts = 0.0
         for py in ys:
             for px in xs:
                 k = f"{px}_{py}"
@@ -125,7 +129,8 @@ def karolar():
                 s, _ = h.calis(karo_grafigi(h.latent_yaz(x[..., py:py + th, px:px + tw], f"{onek}_vin.latent"),
                                             h.latent_yaz(ses[k], f"{onek}_ain.latent"), SIGMA_KUYRUK[a], SIGMA_KUYRUK[a + 1], onek))
                 ts += s
-                yeni = oku(f"{onek}_v"); ses[k] = oku(f"{onek}_a")
+                yeni = oku(f"{onek}_v")
+                ses[k] = oku(f"{onek}_a")
                 w = h.agirlik(py, th, ys)[:, None] * h.agirlik(px, tw, xs)[None, :]
                 acc[..., py:py + th, px:px + tw] += yeni * w
                 top[py:py + th, px:px + tw] += w
@@ -165,4 +170,5 @@ if __name__ == "__main__":
         raise SystemExit("ERROR: stage 'girdi' needs SYNCTILE_INPUT=<mp4>")
     F = {"girdi": girdi, "yuks": yukselt, "karo": karolar, "coz": coz}
     for a in ad:
-        print("==", a, flush=True); F[a]()
+        print("==", a, flush=True)
+        F[a]()

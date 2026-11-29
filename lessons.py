@@ -39,28 +39,36 @@ def wanted(x, text):
     text = text.lower()
     for ph in x.get("unless") or []:
         for m in re.finditer(re.escape(ph.lower()), text):
-            if not re.search(r"(\bno|\bnot|\bwithout|\bnever|n't)\W+(\w+\W+){0,2}$", text[:m.start()]): return ph
+            if not re.search(r"(\bno|\bnot|\bwithout|\bnever|n't)\W+(\w+\W+){0,2}$", text[:m.start()]):
+                return ph
     return None
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]; d = yukle()
+    a = sys.argv[1:]
+    d = yukle()
     if not a or a[0] == "list":
         for x in d:
-            if x["durum"] != "kapali": print(f"#{x['no']} [{x['durum']}/{x['cozum']}] {x['sorun']} -> {x.get('ek') or x.get('neden')}")
+            if x["durum"] != "kapali":
+                print(f"#{x['no']} [{x['durum']}/{x['cozum']}] {x['sorun']} -> {x.get('ek') or x.get('neden')}")
     elif a[0] == "add":
         keys = {"video": "video", "frame": "kare", "problem": "sorun", "cause": "neden", "fix": "cozum",
                 "text": "ek", "style": "stil", "framing": "kadraj"}
         o = {v: a[a.index("--" + k) + 1] for k, v in keys.items() if "--" + k in a}
         o["cozum"] = FIX.get(o.get("cozum", "not"), "not")
-        if "--unless" in a: o["unless"] = [w.strip() for w in a[a.index("--unless") + 1].split(",") if w.strip()]
+        if "--unless" in a:
+            o["unless"] = [w.strip() for w in a[a.index("--unless") + 1].split(",") if w.strip()]
         o.update(no=max([x["no"] for x in d], default=0) + 1, tarih=time.strftime("%Y-%m-%d %H:%M"), durum="acik")
-        d.append(o); kaydet(d); print("lesson", o["no"], "saved")
+        d.append(o)
+        kaydet(d)
+        print("lesson", o["no"], "saved")
     elif a[0] in ("approve", "close"):
         for x in d:
             if x["no"] == int(a[1]):
                 x["durum"] = "onayli" if a[0] == "approve" else "kapali"
-                if len(a) > 2: x["kapanis"] = a[2]
-        kaydet(d); print("ok")
+                if len(a) > 2:
+                    x["kapanis"] = a[2]
+        kaydet(d)
+        print("ok")
     else:
         print(__doc__)

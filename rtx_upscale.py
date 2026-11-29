@@ -35,7 +35,8 @@ with nvvfx.VideoSuperRes(quality=nvvfx.QualityLevel[kalite], strength=1.0, devic
         o = torch.from_dlpack(ef.run(kare.permute(2, 0, 1).contiguous()).image).clone()
         yaz.stdin.write(o.permute(1, 2, 0).clamp(0, 1).mul(255).round().byte().cpu().numpy().tobytes())
         n += 1
-yaz.stdin.close(); yaz.wait()
+yaz.stdin.close()
+yaz.wait()
 if n == 0 or yaz.returncode:
     sys.exit(f"ERROR rtx_upscale: {n} frames read from {gir}, ffmpeg writer exit code {yaz.returncode}")
 print(f"DONE {cik} {n} frames {time.time() - t0:.1f} s", flush=True)

@@ -34,7 +34,8 @@ class H3BoruKaydet:
         name = f"{base}_{counter:05}_.mp4"
         ff = shutil.which("ffmpeg")
         if not ff:
-            import imageio_ffmpeg; ff = imageio_ffmpeg.get_ffmpeg_exe()
+            import imageio_ffmpeg
+            ff = imageio_ffmpeg.get_ffmpeg_exe()
         cmd = [ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(fps), "-i", "-"]
         raw = None
         if audio is not None:
